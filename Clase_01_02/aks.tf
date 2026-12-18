@@ -1,14 +1,14 @@
 resource "azurerm_resource_group" "rg_01" {
-  name     = "rg-hans-dev-eastus-01"
-  location = "East US"
+  name     = "rg-quiroz-dev-eastus-01"
+  location = "West US 2"
   tags = {
-    Project = "Monitoring"
+    Project = "monitoring"
   }
 
 }
 
 resource "azurerm_kubernetes_cluster" "aks_01" {
-  name                = "aks-hans-dev-eastus-01"
+  name                = "aks-quiroz-dev-eastus-01"
   location            = azurerm_resource_group.rg_01.location
   resource_group_name = azurerm_resource_group.rg_01.name
   dns_prefix          = "aksdns"
@@ -16,7 +16,7 @@ resource "azurerm_kubernetes_cluster" "aks_01" {
   default_node_pool {
     name       = "default"
     node_count = 1
-    vm_size    = "standard_a2_v2"
+    vm_size    = "Standard_D2ps_v6"
   }
 
   identity {
